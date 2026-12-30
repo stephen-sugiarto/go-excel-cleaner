@@ -2,12 +2,19 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/xuri/excelize/v2"
 )
 
 func main() {
-	file, err := excelize.OpenFile("products.xlsx")
+	programArgument := len(os.Args)
+	if programArgument > 2 || programArgument < 2 {
+		fmt.Println("Usage: go-excel-cleaner <file.xlsx>")
+		return
+	}
+
+	file, err := excelize.OpenFile(os.Args[1])
 	if err != nil {
 		fmt.Println("Error:", err)
 		return
